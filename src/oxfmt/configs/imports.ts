@@ -1,9 +1,9 @@
+import type { OxfmtConfig } from "oxfmt";
+
 import { getEnableOrConfig } from "@/shared/options";
 
 import { defaultOptions } from "../options";
-
 import type { Options } from "../types";
-import type { OxfmtConfig } from "oxfmt";
 
 export const imports = (options: Options): OxfmtConfig => {
     const { enable, config } = getEnableOrConfig("import", options, defaultOptions);
@@ -22,12 +22,18 @@ export const imports = (options: Options): OxfmtConfig => {
 
             groups: config.groups ?? [
                 "side_effect",
-                "builtin",
-                "external",
-                ["internal", "subpath"],
-                ["parent", "sibling", "index"],
+                ["value-builtin", "type-builtin"],
+                ["value-external", "type-external"],
+                ["value-internal", "value-subpath", "type-internal", "type-subpath"],
+                [
+                    "value-parent",
+                    "value-sibling",
+                    "value-index",
+                    "type-parent",
+                    "type-sibling",
+                    "type-index",
+                ],
                 ["style", "side_effect_style"],
-                "type",
                 "unknown",
             ],
         },
