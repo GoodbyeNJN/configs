@@ -1,10 +1,13 @@
 import { defineConfig } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 
+import { collectExternalPackages } from "./src/rolldown";
+
 export default defineConfig({
     input: {
         "oxlint/index": "src/oxlint/index.ts",
         "oxfmt/index": "src/oxfmt/index.ts",
+        "rolldown/index": "src/rolldown/index.ts",
     },
 
     output: {
@@ -16,10 +19,7 @@ export default defineConfig({
     },
 
     platform: "node",
+    external: await collectExternalPackages(import.meta.dirname),
 
-    plugins: [
-        dts({
-            tsconfig: "tsconfig.build.json",
-        }),
-    ],
+    plugins: [dts()],
 });

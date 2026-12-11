@@ -1,10 +1,11 @@
 {
     "name": "@goodbyenjn/configs",
     "version": "26.10.3",
-    "description": "GoodbyeNJN's configs, including oxlint, oxfmt, and tsconfig.",
+    "description": "GoodbyeNJN's configs, including oxlint, oxfmt, rolldown, and tsconfig.",
     "keywords": [
         "oxfmt",
         "oxlint",
+        "rolldown",
         "tsconfig"
     ],
     "homepage": "https://github.com/GoodbyeNJN/configs",
@@ -30,6 +31,10 @@
         "./oxfmt": {
             "types": "./dist/oxfmt/index.d.ts",
             "import": "./dist/oxfmt/index.js"
+        },
+        "./rolldown": {
+            "types": "./dist/rolldown/index.d.ts",
+            "import": "./dist/rolldown/index.js"
         },
         "./tsconfigs/*": "./tsconfigs/*.json"
     },
@@ -65,6 +70,7 @@
     "peerDependencies": {
         "oxfmt": ">=0.82.0 <1.0.0",
         "oxlint": "^1.97.0",
+        "rolldown": "^1.5.0",
         "tsrs": ">=7.1.0-rc || >=7.1.0"
     },
     "peerDependenciesMeta": {
@@ -72,6 +78,9 @@
             "optional": true
         },
         "oxlint": {
+            "optional": true
+        },
+        "rolldown": {
             "optional": true
         },
         "tsrs": {
