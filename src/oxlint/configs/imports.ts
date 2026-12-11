@@ -1,9 +1,9 @@
+import type { OxlintConfig } from "oxlint";
+
 import { getEnableOrConfig } from "@/shared/options";
 
 import { defaultOptions } from "../options";
-
 import type { Options } from "../types";
-import type { OxlintConfig } from "oxlint";
 
 export const imports = (options: Options): OxlintConfig => {
     const { enable, config } = getEnableOrConfig("import", options, defaultOptions);

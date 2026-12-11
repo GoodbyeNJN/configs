@@ -1,5 +1,6 @@
-import type { Options } from "../types";
 import type { OxfmtConfig } from "oxfmt";
+
+import type { Options } from "../types";
 
 export const defaults = (options: Options): OxfmtConfig => {
     return {

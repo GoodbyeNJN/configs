@@ -1,5 +1,6 @@
-import type { Options } from "../types";
 import type { OxlintConfig } from "oxlint";
+
+import type { Options } from "../types";
 
 export const defaults = (options: Options): OxlintConfig => {
     return {

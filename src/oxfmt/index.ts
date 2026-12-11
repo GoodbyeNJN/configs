@@ -1,3 +1,5 @@
+import type { OxfmtConfig } from "oxfmt";
+
 import { defaults } from "./configs/defaults";
 import { imports } from "./configs/imports";
 import { jsdoc } from "./configs/jsdoc";
@@ -5,9 +7,7 @@ import { jsonc } from "./configs/jsonc";
 import { pkg } from "./configs/pkg";
 import { tailwind } from "./configs/tailwind";
 import { yaml } from "./configs/yaml";
-
 import type { Options } from "./types";
-import type { OxfmtConfig } from "oxfmt";
 
 export type { Options, OxfmtConfig };
 

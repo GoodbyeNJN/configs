@@ -1,10 +1,10 @@
+import type { DummyRuleMap, OxlintConfig } from "oxlint";
+
 import { GLOBS_TS, GLOBS_TSX } from "@/shared/globs";
 import { getEnableOrConfigOrGetter } from "@/shared/options";
 
 import { defaultOptions } from "../options";
-
 import type { Options } from "../types";
-import type { DummyRuleMap, OxlintConfig } from "oxlint";
 
 const baseRules: DummyRuleMap = {
     // recommended rules in TypeScript but not enabled by default in Oxlint

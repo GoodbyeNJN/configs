@@ -1,9 +1,9 @@
+import type { OxfmtConfig } from "oxfmt";
+
 import { getEnableOrConfigOrGetter } from "@/shared/options";
 
 import { defaultOptions } from "../options";
-
 import type { Options } from "../types";
-import type { OxfmtConfig } from "oxfmt";
 
 export const tailwind = (options: Options): OxfmtConfig => {
     const { enable, config } = getEnableOrConfigOrGetter("tailwind", options, defaultOptions);

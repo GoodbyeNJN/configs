@@ -1,11 +1,9 @@
 import type { DummyRuleMap } from "oxlint";
 
 export interface Configs {
-    // eslint-disable-next-line typescript/no-empty-object-type
     javascript: {};
     typescript: { useTypeLinting?: boolean };
     react: { useTypescript?: boolean; version?: string };
-    // eslint-disable-next-line typescript/no-empty-object-type
     import: {};
 }
 

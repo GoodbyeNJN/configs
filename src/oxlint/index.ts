@@ -1,11 +1,11 @@
+import type { OxlintConfig } from "oxlint";
+
 import { defaults } from "./configs/defaults";
 import { imports } from "./configs/imports";
 import { javascript } from "./configs/javascript";
 import { react } from "./configs/react";
 import { typescript } from "./configs/typescript";
-
 import type { Options } from "./types";
-import type { OxlintConfig } from "oxlint";
 
 export type { Options, OxlintConfig };
 
