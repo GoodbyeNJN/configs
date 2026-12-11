@@ -1,0 +1,6 @@
+{
+    "name": "peer-dependencies",
+    "peerDependencies": {
+        "some-peer-package": "^1.0.0"
+    }
+}
