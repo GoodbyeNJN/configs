@@ -1,5 +1,6 @@
 import type { OxfmtConfig } from "oxfmt";
 
+import { astro } from "./configs/astro";
 import { defaults } from "./configs/defaults";
 import { imports } from "./configs/imports";
 import { jsdoc } from "./configs/jsdoc";
@@ -16,6 +17,7 @@ export const withConfig = (options: Options = {}, config: OxfmtConfig = {}): Oxf
         ...defaults(options),
         ...config,
 
+        ...astro(options),
         ...imports(options),
         ...jsdoc(options),
         ...pkg(options),

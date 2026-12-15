@@ -1,4 +1,5 @@
 import type {
+    AstroConfig,
     FormatConfig,
     JsdocConfig,
     SortImportsConfig,
@@ -13,6 +14,7 @@ export interface Configs {
     tailwind: SortTailwindcssConfig;
     jsonc: FormatConfig;
     yaml: FormatConfig;
+    astro: AstroConfig;
 }
 
 export interface Options {
@@ -23,4 +25,5 @@ export interface Options {
     tailwind?: boolean | Configs["tailwind"];
     jsonc?: boolean | Configs["jsonc"];
     yaml?: boolean | Configs["yaml"];
+    astro?: boolean | Configs["astro"];
 }

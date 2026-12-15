@@ -10,4 +10,5 @@ export const defaultOptions = {
     tailwind: (cwd: string) => isPackageExists("tailwindcss", cwd),
     jsonc: true,
     yaml: true,
+    astro: true,
 };
