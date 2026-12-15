@@ -1,7 +1,7 @@
 import { defineConfig } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 
-import { collectExternalPackages } from "./src/rolldown";
+import { collectDependencies, toExternalRegExps } from "./src/rolldown";
 
 export default defineConfig({
     input: {
@@ -19,7 +19,7 @@ export default defineConfig({
     },
 
     platform: "node",
-    external: await collectExternalPackages(import.meta.dirname),
+    external: toExternalRegExps(await collectDependencies()),
 
     plugins: [dts()],
 });

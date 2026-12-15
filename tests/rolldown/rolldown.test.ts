@@ -1,9 +1,9 @@
 import path from "node:path";
 
 import type { PreRenderedChunk } from "rolldown";
-import { suite, test, expect } from "vitest";
+import { expect, suite, test } from "vitest";
 
-import { rewriteNodeModulesChunkName, mapPathsToEntry, collectExternalPackages } from "@/rolldown";
+import { collectDependencies, mapPathsToEntry, rewriteNodeModulesChunkName } from "@/rolldown";
 
 const mockChunk = (id: string) =>
     ({
@@ -15,12 +15,20 @@ suite("rewriteNodeModulesChunkName", () => {
         const result = rewriteNodeModulesChunkName(
             mockChunk("/path/to/project/node_modules/some-package/index.js"),
         );
-        expect(result).toBe("some-package/index.js");
+        expect(result).toBe("external/some-package/index.js");
+    });
+
+    test("should rewrite for node_modules with custom directory", () => {
+        const result = rewriteNodeModulesChunkName(
+            mockChunk("/path/to/project/node_modules/some-package/index.js"),
+            "lib",
+        );
+        expect(result).toBe("lib/some-package/index.js");
     });
 
     test("should not rewrite for non-node_modules", () => {
         const result = rewriteNodeModulesChunkName(mockChunk("/path/to/project/src/index.js"));
-        expect(result).toBe("[name].js");
+        expect(result).toBe(null);
     });
 });
 
@@ -52,40 +60,24 @@ suite("mapPathsToEntry", () => {
     });
 });
 
-suite("collectExternalPackages", () => {
-    test("should collect from dependencies", async () => {
-        const result = await collectExternalPackages(
-            path.join(import.meta.dirname, "dependencies"),
+suite("collectDependencies", () => {
+    test("should collect dependencies and peerDependencies", async () => {
+        const result = await collectDependencies(
+            path.join(import.meta.dirname, "all-dependencies"),
         );
-        expect(result).toEqual([/^some-package(\/|$)/]);
-    });
-
-    test("should collect from peer dependencies", async () => {
-        const result = await collectExternalPackages(
-            path.join(import.meta.dirname, "peer-dependencies"),
-        );
-        expect(result).toEqual([/^some-peer-package(\/|$)/]);
-    });
-
-    test("should collect from both dependencies and peer dependencies", async () => {
-        const result = await collectExternalPackages(
-            path.join(import.meta.dirname, "both-dependencies"),
-        );
-        expect(result).toEqual([/^some-package(\/|$)/, /^some-peer-package(\/|$)/]);
+        expect(result).toEqual(["some-package", "some-peer-package"]);
     });
 
     test("should collect nothing with no dependencies", async () => {
-        const result = await collectExternalPackages(
-            path.join(import.meta.dirname, "no-dependencies"),
-        );
+        const result = await collectDependencies(path.join(import.meta.dirname, "no-dependencies"));
         expect(result).toEqual([]);
     });
 
-    test("should collect with additional packages", async () => {
-        const result = await collectExternalPackages(
-            path.join(import.meta.dirname, "dependencies"),
-            ["additional-package"],
+    test("should collect with custom dependency types", async () => {
+        const result = await collectDependencies(
+            path.join(import.meta.dirname, "all-dependencies"),
+            ["devDependencies"],
         );
-        expect(result).toEqual([/^some-package(\/|$)/, /^additional-package(\/|$)/]);
+        expect(result).toEqual(["some-dev-package"]);
     });
 });

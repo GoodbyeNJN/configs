@@ -1,15 +1,20 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
+import process from "node:process";
 
-import type { ChunkFileNamesFunction } from "rolldown";
+import type { PreRenderedChunk } from "rolldown";
 
 const NODE_MODULES_PATTERN = "/node_modules/";
-export const rewriteNodeModulesChunkName: ChunkFileNamesFunction = chunk => {
+export const rewriteNodeModulesChunkName = (chunk: PreRenderedChunk, dir = "external") => {
     const { facadeModuleId: id } = chunk;
-    if (!id?.includes(NODE_MODULES_PATTERN)) return "[name].js";
+    if (!id?.includes(NODE_MODULES_PATTERN)) return null;
 
-    return id.slice(id.lastIndexOf(NODE_MODULES_PATTERN) + NODE_MODULES_PATTERN.length);
+    const name = id.slice(id.lastIndexOf(NODE_MODULES_PATTERN) + NODE_MODULES_PATTERN.length);
+
+    return dir ? `${dir}/${name}` : name;
 };
+
+export const toExternalRegExps = (pkgs: string[]) => pkgs.map(p => new RegExp(`^${p}(/|$)`));
 
 export const mapPathsToEntry = (paths: string[], cwd = process.cwd()) => {
     const entries = paths.map(filepath => {
@@ -25,19 +30,31 @@ export const mapPathsToEntry = (paths: string[], cwd = process.cwd()) => {
     return Object.fromEntries(entries);
 };
 
-export const collectExternalPackages = async (cwd: string, additions: string[] = []) => {
+export const collectDependencies = async (
+    cwd = process.cwd(),
+    includes: ("dependencies" | "devDependencies" | "peerDependencies")[] = [
+        "dependencies",
+        "peerDependencies",
+    ],
+) => {
     const json = await fsp.readFile(path.join(cwd, "package.json"), "utf-8");
-    const packageJson: {
-        dependencies?: Record<string, string>;
-        peerDependencies?: Record<string, string>;
-    } = JSON.parse(json);
+    const packageJson = JSON.parse(json);
+    const { dependencies = {}, devDependencies = {}, peerDependencies = {} } = packageJson;
 
-    const { dependencies = {}, peerDependencies = {} } = packageJson;
-    const externals = [
-        ...Object.keys(dependencies),
-        ...Object.keys(peerDependencies),
-        ...additions,
-    ].map(dep => new RegExp(`^${dep}(/|$)`));
+    const externals: string[] = [];
+    for (const include of new Set(includes)) {
+        switch (include) {
+            case "dependencies":
+                externals.push(...Object.keys(dependencies));
+                break;
+            case "devDependencies":
+                externals.push(...Object.keys(devDependencies));
+                break;
+            case "peerDependencies":
+                externals.push(...Object.keys(peerDependencies));
+                break;
+        }
+    }
 
-    return externals;
+    return Array.from(new Set(externals));
 };

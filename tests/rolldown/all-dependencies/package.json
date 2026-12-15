@@ -1,7 +1,10 @@
 {
-    "name": "both-dependencies",
+    "name": "all-dependencies",
     "dependencies": {
         "some-package": "^1.0.0"
+    },
+    "devDependencies": {
+        "some-dev-package": "^1.0.0"
     },
     "peerDependencies": {
         "some-peer-package": "^1.0.0"

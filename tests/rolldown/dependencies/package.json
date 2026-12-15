@@ -1,6 +1,0 @@
-{
-    "name": "dependencies",
-    "dependencies": {
-        "some-package": "^1.0.0"
-    }
-}
