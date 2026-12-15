@@ -34,6 +34,12 @@ const cases = [
         snapshot: "formatted.yaml",
         config: "format-yaml.config.js",
     },
+    {
+        name: "format astro",
+        input: "astro/attribute-shorthand.astro",
+        snapshot: "formatted.astro",
+        config: "format-astro.config.js",
+    },
 ];
 
 const cwd = path.resolve(import.meta.dirname);
